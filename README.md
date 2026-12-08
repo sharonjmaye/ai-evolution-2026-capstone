@@ -1,50 +1,48 @@
-# [Your project title]
+# Coffee Cooling — AI Evolution Capstone
 
-**Question:** Can a model that learns only from [your law], with no measured data, [predict what] for [which person] to within [number]?
+**Question:** Can a model that learns Newton's Law of Cooling, without measured training data, predict the temperature of takeaway coffee after a 20-minute journey home to within **0.5°C** of the mathematical answer sheet?
 
-**Author:** [Name], [student number] · The Evolution of Machine Learning and AI, SETU
+**Author:** Sharon Maye (20122716)  
+**Module:** The Evolution of Machine Learning and AI, SETU
 
 ## The law
 
-[The law in plain words, then the equation. What it leaves out.]
+Newton's Law of Cooling says that the greater the difference between the coffee's temperature and its surroundings, the faster it cools.
+
+**Cooling law:** `dT/dt = -k(T - Ta)`  
+**Exact solution:** `T(t) = Ta + (T0 - Ta) * exp(-k * t)`
+
+The model uses a starting coffee temperature of **55°C**, an ambient temperature of **20°C**, and a cooling constant of **0.03 per minute**. Its main test is at 20 minutes. The model assumes a constant surrounding temperature and cooling constant; it does not explicitly account for cup insulation, a lid, or changing car conditions.
 
 ## How to run it
 
-1. Open each notebook in `notebooks/` in Google Colab (File → Upload notebook), or run them locally with Python 3.
-2. Run the cells from the top. The random seed is fixed in the first cell, so the results repeat.
-3. Pictures and tables are saved in `results/`.
+1. Open a notebook from `notebooks/` in **Google Colab**.
+2. Run its cells in order, from top to bottom. Keep the stated settings and random seed when reproducing the report results.
+3. Review the printed results and generated graphs. The full interpretation is in the capstone report.
 
-| Notebook | What it does |
+| Notebook | Purpose |
 |---|---|
-| `notebooks/capstone_step1.ipynb` | My law, its numbers, its start, its answer sheet |
-| `notebooks/capstone_step2.ipynb` | The model that learns my law with no data |
-| `notebooks/capstone_step3.ipynb` | The comparison with the example-learner |
-| `notebooks/capstone_step4.ipynb` | The three checks |
+| `notebooks/capstone_step1.ipynb` | Define the cooling law and check the exact formula against a numerical solver. |
+| `notebooks/capstone_step2.ipynb` | Train the physics-informed neural network (PINN) and test its predictions. |
+| `notebooks/capstone_step3.ipynb` | Compare learning from the law with learning from noisy examples. |
+| `notebooks/capstone_step4.ipynb` | Run the three Week 10 checks and an optional cooling-constant experiment. |
 
 ## Results
 
-| | My model | Example-learner (best) |
-|---|---|---|
-| Error against the answer sheet | | |
-| Time per answer | | |
-| Size (numbers) | | |
-
-**Answer to my question:** [one sentence, with a number]
-
-**Smallest model that passes my success test:** [size]
+The PINN passed the **20-minute, ±0.5°C** success test against the mathematical answer sheet. In the Week 9 comparison, it was more accurate than the example-learner, although the numerical solver was faster. See **Sections 4–6 of the capstone report** for figures, tables and discussion.
 
 ## Checks
 
 | Check | Result |
 |---|---|
-| New points | |
-| Something that must always be true | |
-| 20% wrong-law test | |
+| New points | Maximum error: **0.000802°C** at 200 checking points and **0.000806°C** at 1,000 new points. |
+| Must always be true | Coffee remained at or above the 20°C ambient temperature and did not warm: **100%** of 2,000 moments. |
+| 20% wrong-law test | Raising `k` by 20% changed the 20-minute prediction by **2.17°C**; training loss did not flag the incorrect parameter. |
 
 ## Limits
 
-[What the law leaves out; what the checks showed.]
+The model can reproduce its assumed scientific law accurately without measured temperature training data. That does **not** establish that the chosen cooling constant describes a real takeaway cup. A thermometer-based journey test is proposed to compare the prediction with actual coffee temperatures.
 
-## How I used AI tools
+## AI use
 
-See [AI_USE_LOG.md](AI_USE_LOG.md).
+AI assistance and the checks made on its suggestions are documented in [AI_USE_LOG.md](AI_USE_LOG.md).
