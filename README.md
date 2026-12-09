@@ -26,18 +26,32 @@ The model uses a starting coffee temperature of **55°C**, an ambient temperatur
 | `notebooks/capstone_step2.ipynb` | Train the physics-informed neural network (PINN) and test its predictions. |
 | `notebooks/capstone_step3.ipynb` | Compare learning from the law with learning from noisy examples. |
 | `notebooks/capstone_step4.ipynb` | Run the three Week 10 checks and an optional cooling-constant experiment. |
+| `notebooks/capstone_step5.ipynb` | Complete the Week 11 AI headline exercise, compare the PINN with a language model and generate the final report pack. |
 
-## Results
+## Table 1 · Results
 
-The PINN passed the **20-minute, ±0.5°C** success test against the mathematical answer sheet. In the Week 9 comparison, it was more accurate than the example-learner, although the numerical solver was faster. See **Sections 4–6 of the capstone report** for figures, tables and discussion.
+| Quantity | Value |
+|---|---|
+| Biggest error against the answer sheet | 0.00105 |
+| Success test | passed |
+| Training time | 5 s |
+| Model size | 1153 numbers |
+| Example-learner, 64 examples: biggest error | 0.134 |
+| Outside the range: law-learner / example-learner | 0.00076 / 1.61 |
+| Smallest model that passes | 13 numbers at 2 bits = 3 bytes |
+| Language model (llama3.2:1b, about 1.3 GB): its 3 answers | 39.3, 30, 74.23 |
+| Language model: biggest error / spread of its answers | 35 / 44.2 |
+| Time per answer: language model / your model | about 15.74 s / 6.1 µs |
 
-## Checks
+## Table 2 · Checks
 
 | Check | Result |
 |---|---|
-| New points | Maximum error: **0.000802°C** at 200 checking points and **0.000806°C** at 1,000 new points. |
-| Must always be true | Coffee remained at or above the 20°C ambient temperature and did not warm: **100%** of 2,000 moments. |
-| 20% wrong-law test | Raising `k` by 20% changed the 20-minute prediction by **2.17°C**; training loss did not flag the incorrect parameter. |
+| New points | 0.00105 at the checking points, 0.00105 at 1,000 new points |
+| Must always be true | holds at 100.0% of 2,000 moments |
+| k changed by 20% | the answer moves by 2.17; the model's own score did not warn us |
+
+**What the law leaves out:** The model does not account for cup insulation, whether the cup has a lid, or changes in the car temperature during the journey.
 
 ## Limits
 

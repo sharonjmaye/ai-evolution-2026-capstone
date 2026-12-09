@@ -1,0 +1,25 @@
+% Paste into your LaTeX report (needs \usepackage{booktabs})
+\begin{table}[h]\centering
+\caption{Results}\label{tab:results}
+\begin{tabular}{ll}\toprule
+Quantity & Value \\ \midrule
+Biggest error against the answer sheet & 0.00105 \\
+Success test & passed \\
+Training time & 5 s \\
+Model size & 1153 numbers \\
+Example-learner, 64 examples: biggest error & 0.134 \\
+Outside the range: law-learner / example-learner & 0.00076 / 1.61 \\
+Smallest model that passes & 13 numbers at 2 bits = 3 bytes \\
+Language model (llama3.2:1b, about 1.3 GB): its 3 answers & 39.3, 30, 74.23 \\
+Language model: biggest error / spread of its answers & 35 / 44.2 \\
+Time per answer: language model / your model & about 15.74 s / 6.1 µs \\
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[h]\centering
+\caption{Checks}\label{tab:checks}
+\begin{tabular}{ll}\toprule
+Check & Result \\ \midrule
+New points & 0.00105 at the checking points, 0.00105 at 1,000 new points \\
+Must always be true & holds at 100.0\% of 2,000 moments \\
+k changed by 20\% & the answer moves by 2.17; the model's own score did not warn us \\
+\bottomrule\end{tabular}\end{table}
